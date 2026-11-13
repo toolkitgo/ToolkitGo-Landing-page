@@ -4,9 +4,20 @@ export const LEGAL_NAME = "ToolkitGO";
 export const SITE_NAME = "ToolkitGO";
 export const SITE_URL = "https://toolkitgo.in";
 export const CONTACT_EMAIL = "info@toolkitgo.in";
-export const CONTACT_PHONE = "+91 8247474856";
-export const CONTACT_PHONE_HREF = "tel:+918247474856";
+export const CONTACT_PHONE = "+91 9666877272";
+export const CONTACT_PHONE_HREF = "tel:+919666877272";
 export const CONTACT_LOCATION = "Hyderabad, Telangana, India";
+
+/** WhatsApp booking assistant. Digits only (country code first), as `wa.me` requires. */
+export const WHATSAPP_NUMBER = "919666877272";
+
+/**
+ * Builds a click-to-chat link that opens WhatsApp with a pre-filled booking message,
+ * so the assistant knows which service the customer wants before they type anything.
+ */
+export function buildWhatsAppUrl(message = "Hi ToolkitGO, I'd like to book a service."): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 export const SITE_TITLE = "ToolkitGO - Simplifying Everyday Services with Verified Technicians in Hyderabad";
 export const SITE_DESCRIPTION =
@@ -82,9 +93,9 @@ export const FOOTER_QUICK_LINKS: FooterLink[] = [
 ];
 
 export const FOOTER_SERVICE_LINKS: FooterLink[] = [
-  { label: "Household Services", href: "/#services" },
-  { label: "Corporate Services", href: "/#services" },
-  { label: "Contract Services", href: "/#services" },
+  { label: "Household Services", href: "/services#household" },
+  { label: "Corporate Services", href: "/services/corporate" },
+  { label: "Contract Services", href: "/services/contract" },
 ];
 
 /** Shared destinations for desktop and mobile Company disclosures. */

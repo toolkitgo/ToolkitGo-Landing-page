@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { SectionMotion } from "@/components/motion/SectionMotion";
 
 const BADGES = [
@@ -25,7 +26,7 @@ export function HeroSection() {
               business maintenance, and on-demand technical services across Hyderabad.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#services" className="button-primary">Explore services <span aria-hidden="true">&rarr;</span></a>
+              <Link href="/services" className="button-primary">Explore services <span aria-hidden="true">&rarr;</span></Link>
               <a href="#for-technicians" className="button-secondary">Join as a partner</a>
             </div>
           </div>

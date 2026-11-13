@@ -25,7 +25,6 @@
   --color-orange-subtle: #FEEBD9;
   --color-orange-border: #FDBA74;
   --color-app-panel: #F7A66E;
-
   --color-cream: #F8F6ED;
   --color-cream-light: #FCFAF5;
   --color-cream-card: #FFFFFF;
@@ -134,7 +133,7 @@ section[id] { scroll-margin-top: 1rem; }
   text-transform: uppercase;
 }
 .eyebrow-dark { background: var(--color-navy-light); color: var(--color-cream); }
-.button-primary, .button-secondary {
+.button-primary, .button-secondary, .button-whatsapp {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -152,6 +151,54 @@ section[id] { scroll-margin-top: 1rem; }
 .button-primary:hover { background: var(--color-orange-hover); }
 .button-secondary { border-color: var(--color-cream-border); background: var(--color-cream); color: var(--color-navy); }
 .button-secondary:hover { background: var(--color-cream-dark); }
+/* Booking CTAs match the navbar "Join as a Partner" button: brand orange pill, navy text. */
+.button-whatsapp { border-radius: 9999px; background: var(--color-orange); color: var(--color-navy); }
+.button-whatsapp:hover { background: var(--color-orange-hover); }
+
+/* Services catalogue page. */
+.services-hero { padding-block: 2.5rem 0.5rem; }
+.catalog-card {
+  display: flex; flex-direction: column; height: 100%; padding: 1.5rem;
+  border: 1px solid var(--color-cream-border); border-radius: 1rem; background: var(--color-cream-card); color: var(--color-navy);
+  transition: border-color 200ms ease;
+}
+.catalog-card:hover { border-color: var(--color-orange); }
+.catalog-card-icon { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 0.875rem; background: var(--color-cream); }
+.catalog-card .button-whatsapp, .catalog-card .button-coming-soon { margin-top: auto; width: 100%; }
+/* Non-interactive status in the CTA slot, so cards keep the same rhythm (≈5:1 contrast). */
+.button-coming-soon {
+  display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: 0.75rem 1.25rem;
+  border: 1px dashed var(--color-cream-border); border-radius: 9999px; background: var(--color-cream-dark);
+  color: var(--color-charcoal-muted); font-size: 0.875rem; font-weight: 700; line-height: 1.5;
+}
+.upcoming-link {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem 1rem 1rem;
+  border: 1px dashed var(--color-cream-border); border-radius: 1rem; transition: border-color 160ms, background-color 160ms;
+}
+.upcoming-link:hover { border-color: var(--color-orange); background: var(--color-cream-card); }
+.upcoming-link .catalog-card-icon { width: 3.5rem; height: 3.5rem; flex-shrink: 0; background: var(--color-cream-dark); }
+
+/* Coming-soon pages for service lines that are not bookable yet. */
+.coming-soon { display: grid; gap: 3rem; align-items: center; padding-block: 2.5rem 5.5rem; }
+.coming-soon-art {
+  display: grid; place-items: center; width: min(100%, 15rem); aspect-ratio: 1; margin-inline: auto;
+  border-radius: 46% 54% 52% 48%; background: var(--color-orange-light); border: 1px solid var(--color-orange-subtle);
+}
+.coming-soon-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem; border-radius: 999px;
+  background: var(--color-navy); color: var(--color-cream); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.coming-soon-badge > span { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-orange); }
+.coming-soon-list { display: grid; gap: 0.75rem; margin-top: 2rem; }
+.coming-soon-list li { display: flex; align-items: center; gap: 0.75rem; font-size: 1rem; color: var(--color-charcoal); }
+.coming-soon-list svg { flex-shrink: 0; color: var(--color-orange-active); }
+.coming-soon-art img { width: 55%; height: auto; }
+@media (min-width: 1024px) {
+  .coming-soon { grid-template-columns: 1.2fr 1fr; gap: 4rem; padding-block: 3.5rem 7rem; }
+  .coming-soon-art { width: min(100%, 22rem); }
+}
+a.service-card { display: block; }
+.service-card-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; font-size: 0.875rem; font-weight: 700; }
 
 /* Independent translate keeps hover feedback separate from GSAP entrance transforms. */
 .service-card { transition: translate 200ms ease, border-color 200ms ease; }

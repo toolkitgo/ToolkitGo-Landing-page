@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 1.0,
     },
+    {
+      url: `${SITE_URL}/services`,
+      lastModified: new Date("2026-11-13"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...["/legal", ...LEGAL_POLICIES.map((policy) => `/legal/${policy.slug}`)].map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: new Date("2026-10-05"),

@@ -1,13 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import { SectionMotion } from "@/components/motion/SectionMotion";
 
 const SERVICES = [
-  { title: "Household services", description: "Reliable repair and maintenance for your home.", icon: "household-services" },
-  { title: "Corporate services", description: "Keep your business running smoothly with dependable maintenance.", icon: "corporate-services" },
-  { title: "Contract services", description: "End-to-end support for large-scale projects and facilities.", icon: "contract-services" },
+  { title: "Household services", description: "Reliable repair and maintenance for your home.", icon: "household-services", href: "/services#household", cta: "View services" },
+  { title: "Corporate services", description: "Keep your business running smoothly with dependable maintenance.", icon: "corporate-services", href: "/services/corporate", cta: "Coming soon" },
+  { title: "Contract services", description: "End-to-end support for large-scale projects and facilities.", icon: "contract-services", href: "/services/contract", cta: "Coming soon" },
 ];
 
-/** Solid cards keep the original brand icons at their natural proportions. */
+/** Solid cards keep the original brand icons. Household opens the catalogue; the others open "coming soon" pages. */
 export function ServicesSection() {
   return (
     <section id="services" className="section-space bg-navy text-white">
@@ -22,11 +23,12 @@ export function ServicesSection() {
         </div>
         <div data-motion-group className="mt-10 grid gap-5 md:grid-cols-3">
           {SERVICES.map((service) => (
-            <article data-motion key={service.icon} className="service-card rounded-xl border border-cream-border bg-cream p-7 text-navy sm:p-8">
-              <Image data-motion-icon src={`/assets/icons/services/${service.icon}.svg`} alt={`${service.title} icon`} width={56} height={56} unoptimized />
+            <Link data-motion key={service.icon} href={service.href} className="service-card rounded-xl border border-cream-border bg-cream p-7 text-navy sm:p-8">
+              <Image data-motion-icon src={`/assets/icons/services/${service.icon}.svg`} alt="" width={56} height={56} unoptimized />
               <h3 className="mt-7 text-xl font-bold tracking-tight sm:text-2xl">{service.title}</h3>
               <p className="mt-3 text-base leading-relaxed text-charcoal">{service.description}</p>
-            </article>
+              <span className="service-card-link">{service.cta} <span aria-hidden="true">&rarr;</span></span>
+            </Link>
           ))}
         </div>
       </div>
