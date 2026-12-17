@@ -6,7 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { ArrowRight, Mail, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, WHATSAPP_JOIN_URL } from "@/lib/site";
 import type { MobileNavigationProps } from "@/types/ui";
 import { CompanyNavigation } from "@/components/ui/CompanyNavigation";
 
@@ -58,10 +58,10 @@ function MobileNavigation({ activeSection, onNavigate }: MobileNavigationProps) 
         <li><CompanyNavigation onNavigate={onNavigate} /></li>
       </ul>
       <div className="mt-3 border-t border-cream-border px-1 pt-4">
-        <Link href="/#for-technicians" onClick={onNavigate} className="button-primary min-h-12 w-full rounded-full"
-          aria-current={activeSection === "for-technicians" ? "location" : undefined}>
+        <a href={WHATSAPP_JOIN_URL} target="_blank" rel="noopener noreferrer" onClick={onNavigate}
+          aria-label="Join as a Partner on WhatsApp (opens in a new tab)" className="button-primary min-h-12 w-full rounded-full">
           Join as a Partner <ArrowRight aria-hidden="true" className="size-4" />
-        </Link>
+        </a>
         <Link href={`mailto:${CONTACT_EMAIL}`} onClick={onNavigate}
           className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-xl text-sm text-charcoal-muted hover:text-navy">
           <Mail aria-hidden="true" className="size-4" />{CONTACT_EMAIL}
@@ -169,10 +169,11 @@ export function Navbar1() {
             <li><CompanyNavigation /></li>
           </ul>
         </nav>
-        <Link href="/#for-technicians" aria-current={activeSection === "for-technicians" ? "location" : undefined}
+        <a href={WHATSAPP_JOIN_URL} target="_blank" rel="noopener noreferrer"
+          aria-label="Join as a Partner on WhatsApp (opens in a new tab)"
           className="button-primary hidden min-h-11 shrink-0 rounded-full lg:inline-flex">
           Join as a Partner <ArrowRight aria-hidden="true" className="size-4" />
-        </Link>
+        </a>
         <motion.button ref={menuButtonRef} type="button" tabIndex={0}
           aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen}
           aria-controls={isOpen ? "mobile-navigation" : undefined} onClick={() => setIsOpen((open) => !open)}

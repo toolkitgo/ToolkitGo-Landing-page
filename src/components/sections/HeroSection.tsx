@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SectionMotion } from "@/components/motion/SectionMotion";
+import { WHATSAPP_JOIN_URL } from "@/lib/site";
 
 const BADGES = [
   { title: "Fast bookings", icon: "fast-bookings" },
@@ -27,7 +28,8 @@ export function HeroSection() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/services" className="button-primary">Explore services <span aria-hidden="true">&rarr;</span></Link>
-              <a href="#for-technicians" className="button-secondary">Join as a partner</a>
+              <a href={WHATSAPP_JOIN_URL} target="_blank" rel="noopener noreferrer" className="button-secondary"
+                aria-label="Join as a partner on WhatsApp (opens in a new tab)">Join as a partner</a>
             </div>
           </div>
           <div data-motion-parallax="24"><div data-motion-enter>

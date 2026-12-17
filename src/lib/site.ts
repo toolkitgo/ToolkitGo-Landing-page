@@ -12,12 +12,23 @@ export const CONTACT_LOCATION = "Hyderabad, Telangana, India";
 export const WHATSAPP_NUMBER = "919666877272";
 
 /**
- * Builds a click-to-chat link that opens WhatsApp with a pre-filled booking message,
- * so the assistant knows which service the customer wants before they type anything.
+ * Builds a click-to-chat link that opens WhatsApp with a pre-filled message.
+ *
+ * The bot reads two things from that first message:
+ * - a `[web-xxx]` tag anywhere in the text: it records where the customer came from and, for
+ *   `web-ac`, `web-el`, `web-ro` and `web-pl`, preselects that service on the booking page;
+ * - the whole message `JOIN` (any case): it starts the technician sign-up.
+ * Keep those two shapes exactly, or the bot will not recognise the message.
  */
-export function buildWhatsAppUrl(message = "Hi ToolkitGO, I'd like to book a service."): string {
+export function buildWhatsAppUrl(message = "Hi ToolkitGo [web-home]"): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+/** The only text that starts technician sign-up in the bot: the whole message must be this word. */
+export const WHATSAPP_JOIN_MESSAGE = "JOIN";
+
+/** "Join as a Partner": opens WhatsApp with JOIN typed in, so a technician only has to tap Send. */
+export const WHATSAPP_JOIN_URL = buildWhatsAppUrl(WHATSAPP_JOIN_MESSAGE);
 
 export const SITE_TITLE = "ToolkitGO - Simplifying Everyday Services with Verified Technicians in Hyderabad";
 export const SITE_DESCRIPTION =

@@ -4,7 +4,7 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 import { WhyToolkitGoSection } from "@/components/sections/WhyToolkitGoSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { AboutUsSection } from "@/components/sections/AboutUsSection";
-import { TechnicianPreRegisterSection } from "@/components/sections/TechnicianPreRegisterSection";
+import { TechnicianJoinSection } from "@/components/sections/TechnicianJoinSection";
 import { AppDownloadSection } from "@/components/sections/AppDownloadSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 
@@ -17,7 +17,7 @@ export default function Home() {
         <WhyToolkitGoSection />
         <HowItWorksSection />
         <AboutUsSection />
-        <TechnicianPreRegisterSection />
+        <TechnicianJoinSection />
         <FaqSection />
         <AppDownloadSection />
       </main>

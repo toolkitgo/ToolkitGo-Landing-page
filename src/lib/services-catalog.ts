@@ -43,10 +43,18 @@ export const UPCOMING_CATEGORIES: UpcomingCategory[] = [
   },
 ];
 
-/** Pre-filled WhatsApp message so the booking assistant receives the service up front. */
-export function bookingMessage(serviceTitle: string): string {
-  // Lowercase the leading word mid-sentence, but keep acronyms such as "AC".
-  const isAcronym = /^[A-Z]{2,}\b/.test(serviceTitle);
-  const service = isAcronym ? serviceTitle : serviceTitle.charAt(0).toLowerCase() + serviceTitle.slice(1);
-  return `Hi ToolkitGO, I'd like to book ${service} (Household services). Please share the next steps.`;
+/**
+ * The booking assistant's `[web-xx]` tags. A service listed here is preselected on the booking page;
+ * every other service uses `web-home` (the page opens with the full service list).
+ */
+const BOOKING_REFS: Record<string, string> = {
+  ac: "web-ac",
+  electrical: "web-el",
+  "water-purifier": "web-ro",
+  plumbing: "web-pl",
+};
+
+/** Pre-filled WhatsApp message: the service name for the customer, plus the tag the bot reads. */
+export function bookingMessage(service: { slug: string; title: string }): string {
+  return `Hi ToolkitGo, I need ${service.title} [${BOOKING_REFS[service.slug] ?? "web-home"}]`;
 }

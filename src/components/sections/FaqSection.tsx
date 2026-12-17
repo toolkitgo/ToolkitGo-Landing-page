@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { SectionMotion } from "@/components/motion/SectionMotion";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, WHATSAPP_JOIN_URL } from "@/lib/site";
 
 /** Native disclosures keep every answer accessible with touch, keyboard, and without JavaScript. */
 export function FaqSection() {
@@ -29,7 +29,7 @@ export function FaqSection() {
             </details>
             <details name="toolkitgo-faq" className="faq-item">
               <summary>How can I book a service?<Plus aria-hidden="true" size={20} /></summary>
-              <div className="faq-answer"><p>Our app is launching soon on iOS and Android. Once it launches, you will be able to choose a service, pick an available date and time, and manage your booking in the app. For enquiries in the meantime, email <Link href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</Link>.</p></div>
+              <div className="faq-answer"><p>You can book on WhatsApp today. Pick a service on our <Link href="/services">Services page</Link> and tap Book now: WhatsApp opens with your message ready, and our booking assistant sends you a link to choose the date and time. Our app is launching soon on iOS and Android. For other enquiries, email <Link href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</Link>.</p></div>
             </details>
             <details name="toolkitgo-faq" className="faq-item">
               <summary>Who carries out the work?<Plus aria-hidden="true" size={20} /></summary>
@@ -49,7 +49,7 @@ export function FaqSection() {
             </details>
             <details name="toolkitgo-faq" className="faq-item">
               <summary>How can I join as a technician?<Plus aria-hidden="true" size={20} /></summary>
-              <div className="faq-answer"><p>Complete the <Link href="/#for-technicians">technician pre-registration form</Link> with your name, phone number, work area, service category, and experience. Our team will review your details for onboarding.</p></div>
+              <div className="faq-answer"><p>Tap <a href={WHATSAPP_JOIN_URL} target="_blank" rel="noopener noreferrer">Join on WhatsApp</a> and send JOIN. We reply with a short sign-up link for your name, trade, work area and documents. Our team will review your details and call you about the next steps.</p></div>
             </details>
           </div>
         </div>

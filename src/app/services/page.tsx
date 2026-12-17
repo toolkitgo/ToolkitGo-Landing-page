@@ -63,7 +63,7 @@ export default function ServicesPage() {
                       {service.comingSoon ? (
                         <p className="button-coming-soon">Coming soon</p>
                       ) : (
-                        <WhatsAppButton message={bookingMessage(service.title)} ariaLabel={`Book now: ${service.title}`}>
+                        <WhatsAppButton message={bookingMessage(service)} ariaLabel={`Book now: ${service.title}`}>
                           Book now
                         </WhatsAppButton>
                       )}
@@ -99,7 +99,7 @@ export default function ServicesPage() {
                 <h2>Can&rsquo;t find what you need?</h2>
                 <p>Message us on WhatsApp and tell us what needs fixing. We&rsquo;ll find the right professional.</p>
               </div>
-              <WhatsAppButton message="Hi ToolkitGO, I need help with a service that isn't listed on your website.">
+              <WhatsAppButton message="Hi ToolkitGo, I need help with a service that isn't listed on your website [web-home]">
                 Chat on WhatsApp
               </WhatsAppButton>
             </div>
