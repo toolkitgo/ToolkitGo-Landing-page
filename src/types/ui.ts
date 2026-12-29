@@ -26,6 +26,8 @@ export interface FooterLink {
 export interface FooterLinkGroupProps {
   title: string;
   links: FooterLink[];
+  /** Extra list items shown first, for links that are not plain page addresses. */
+  children?: ReactNode;
 }
 
 /** Success dialog data from the completed registration request. */

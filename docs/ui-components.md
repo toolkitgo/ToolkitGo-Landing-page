@@ -23,8 +23,8 @@ ToolkitGO logo, page anchors and solid brand colors. The layout's existing
 usage. It requires no context provider or global state store.
 
 The navbar uses a solid floating bar with visible desktop links from 1024px.
-Below that width, a cream dropdown provides large navigation rows, the partner
-action, and contact email. It supports animated opening and closing, Escape,
+Below that width, a cream dropdown provides large navigation rows, the booking,
+tracking and technician actions, and contact email. It supports animated opening and closing, Escape,
 outside clicks, focus-leave dismissal, native anchor navigation, and reduced
 motion. The header stays 80px tall so existing scroll offsets remain valid.
 The dropdown is a non-modal disclosure and scrolls natively alongside Lenis.

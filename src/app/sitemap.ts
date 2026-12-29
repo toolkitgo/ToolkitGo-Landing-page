@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/services`,
-      lastModified: new Date("2026-11-13"),
+      lastModified: new Date("2026-12-29"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

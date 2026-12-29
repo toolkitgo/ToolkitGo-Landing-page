@@ -1,5 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MobileBookingBar } from "@/components/layout/MobileBookingBar";
+import { ToolkitBot } from "@/components/mascot/ToolkitBot";
 import type { SiteShellProps } from "@/types/ui";
 
 /** Every public page shares the same navigation, skip link, and complete branded footer. */
@@ -10,6 +12,8 @@ export function SiteShell({ children }: SiteShellProps) {
       <Navbar />
       {children}
       <Footer />
+      <MobileBookingBar />
+      <ToolkitBot />
     </div>
   );
 }

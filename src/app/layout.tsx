@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ClickTracking } from "@/components/analytics/ClickTracking";
 import {
   LEGAL_NAME,
   SITE_NAME,
@@ -13,7 +14,7 @@ import {
 import "./globals.css";
 
 const inter = localFont({
-  src: "./fonts/Inter-Variable.ttf",
+  src: "./fonts/Inter-Variable-latin.woff2",
   variable: "--font-inter",
   display: "swap",
   weight: "100 900",
@@ -85,6 +86,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-cream text-navy font-sans selection:bg-orange selection:text-navy">
         <SmoothScroll />
+        <ClickTracking />
         {children}
       </body>
     </html>

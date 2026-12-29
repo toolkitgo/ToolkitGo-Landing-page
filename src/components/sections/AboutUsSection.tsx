@@ -4,7 +4,7 @@ import { SectionMotion } from "@/components/motion/SectionMotion";
 const METRICS = [
   { title: "Skilled professionals", icon: "skilled-professionals" },
   { title: "Trusted by customers", icon: "trusted-by-customers" },
-  { title: "Growing across cities", icon: "growing-across-cities" },
+  { title: "Growing across Hyderabad", icon: "growing-across-cities" },
 ];
 
 /** Introduces the marketplace using the original brand artwork. */
@@ -30,7 +30,7 @@ export function AboutUsSection() {
             ))}
           </ul>
         </div>
-        <Image data-motion-art src="/assets/illustrations/about-washing-machine.svg" alt="A technician helping a homeowner with washing machine maintenance"
+        <Image data-motion-art src="/assets/illustrations/about-washing-machine.webp" alt="A technician helping a homeowner with washing machine maintenance"
           width={1000} height={848} unoptimized className="mx-auto h-auto w-full max-w-lg" />
       </div>
       </SectionMotion>

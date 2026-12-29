@@ -6,7 +6,8 @@ import Image from "next/image";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { ArrowRight, Mail, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CONTACT_EMAIL, WHATSAPP_JOIN_URL } from "@/lib/site";
+import { CONTACT_EMAIL, WHATSAPP_JOIN_MESSAGE, WHATSAPP_TRACK_MESSAGE } from "@/lib/site";
+import { BookNowButton, WhatsAppLink } from "@/components/ui/WhatsAppButton";
 import type { MobileNavigationProps } from "@/types/ui";
 import { CompanyNavigation } from "@/components/ui/CompanyNavigation";
 
@@ -58,10 +59,13 @@ function MobileNavigation({ activeSection, onNavigate }: MobileNavigationProps) 
         <li><CompanyNavigation onNavigate={onNavigate} /></li>
       </ul>
       <div className="mt-3 border-t border-cream-border px-1 pt-4">
-        <a href={WHATSAPP_JOIN_URL} target="_blank" rel="noopener noreferrer" onClick={onNavigate}
-          aria-label="Join as a Partner on WhatsApp (opens in a new tab)" className="button-primary min-h-12 w-full rounded-full">
-          Join as a Partner <ArrowRight aria-hidden="true" className="size-4" />
-        </a>
+        <BookNowButton placement="menu" onClick={onNavigate} className="w-full" />
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <WhatsAppLink message={WHATSAPP_TRACK_MESSAGE} track={{ event: "whatsapp_support_click", placement: "menu" }}
+            onClick={onNavigate} className="button-secondary rounded-full px-3 text-center">Track My Service</WhatsAppLink>
+          <WhatsAppLink message={WHATSAPP_JOIN_MESSAGE} track={{ event: "whatsapp_join_click", placement: "menu" }}
+            onClick={onNavigate} className="button-secondary rounded-full px-3 text-center">Join as Technician</WhatsAppLink>
+        </div>
         <Link href={`mailto:${CONTACT_EMAIL}`} onClick={onNavigate}
           className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-xl text-sm text-charcoal-muted hover:text-navy">
           <Mail aria-hidden="true" className="size-4" />{CONTACT_EMAIL}
@@ -169,11 +173,7 @@ export function Navbar1() {
             <li><CompanyNavigation /></li>
           </ul>
         </nav>
-        <a href={WHATSAPP_JOIN_URL} target="_blank" rel="noopener noreferrer"
-          aria-label="Join as a Partner on WhatsApp (opens in a new tab)"
-          className="button-primary hidden min-h-11 shrink-0 rounded-full lg:inline-flex">
-          Join as a Partner <ArrowRight aria-hidden="true" className="size-4" />
-        </a>
+        <BookNowButton placement="header" className="header-book shrink-0">Book Now</BookNowButton>
         <motion.button ref={menuButtonRef} type="button" tabIndex={0}
           aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen}
           aria-controls={isOpen ? "mobile-navigation" : undefined} onClick={() => setIsOpen((open) => !open)}
