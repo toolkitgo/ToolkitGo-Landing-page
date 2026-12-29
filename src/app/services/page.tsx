@@ -3,11 +3,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SectionMotion } from "@/components/motion/SectionMotion";
+import { NoAppNote, PolicyNote } from "@/components/ui/BookingNotes";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { WHATSAPP_HELP_MESSAGE } from "@/lib/site";
 import { HOUSEHOLD_SERVICES, UPCOMING_CATEGORIES, bookingMessage } from "@/lib/services-catalog";
 
 const DESCRIPTION =
-  "Book verified technicians in Hyderabad for AC, refrigerator, washing machine, microwave, and RO purifier repair, plus electrical and carpentry work — directly on WhatsApp.";
+  "Book verified technicians in Hyderabad for AC, refrigerator, washing machine, microwave, and RO purifier repair, plus electrical and carpentry work, directly on WhatsApp.";
 
 export const metadata: Metadata = {
   title: "Household Services",
@@ -29,14 +31,20 @@ export default function ServicesPage() {
           <SectionMotion>
             <div className="page-shell">
               <Link href="/" className="legal-back">Home <span aria-hidden="true">/</span> Services</Link>
-              <div data-motion-enter className="mt-4 max-w-3xl">
+              <div className="mt-4 grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+              <div className="max-w-3xl">
                 <p className="eyebrow">Verified technicians &middot; Hyderabad</p>
                 <h1 id="services-title" className="mt-6 text-[clamp(2.5rem,4.6vw,4.25rem)] font-bold leading-[1.08] tracking-[-0.045em]">
-                  Every home service,<br /><span className="text-orange">one message away.</span>
+                  Home services,<br /><span className="text-orange">one message away.</span>
                 </h1>
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-charcoal sm:text-lg">
-                  Choose a service and book it on WhatsApp. Our booking assistant confirms the details and connects you with a verified professional.
-                </p>              </div>
+                  Now serving Hyderabad. Tap Book now on a service and press Send on WhatsApp. You get a booking page with that service, open dates, and the charge.
+                </p>
+                <NoAppNote className="mt-5" />
+              </div>
+              <Image src="/assets/illustrations/services/household.webp" alt="A ToolkitGO technician arriving at a customer's home" width={1100} height={1005}
+                preload unoptimized className="hero-art mx-auto h-auto w-full max-w-[380px] lg:max-w-[480px]" />
+              </div>
             </div>
           </SectionMotion>
         </section>
@@ -54,7 +62,7 @@ export default function ServicesPage() {
               <ul data-motion-group className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {category.services.map((service) => (
                   <li data-motion key={service.slug}>
-                    <article className="catalog-card">
+                    <article className={service.comingSoon ? "catalog-card" : "catalog-card catalog-card-live"}>
                       <div className="catalog-card-icon">
                         <Image src={iconSrc(service.slug)} alt="" width={56} height={56} unoptimized />
                       </div>
@@ -63,7 +71,8 @@ export default function ServicesPage() {
                       {service.comingSoon ? (
                         <p className="button-coming-soon">Coming soon</p>
                       ) : (
-                        <WhatsAppButton message={bookingMessage(service)} ariaLabel={`Book now: ${service.title}`}>
+                        <WhatsAppButton message={bookingMessage(service)} ariaLabel={`Book now: ${service.title}`}
+                          track={{ event: "service_card_click", placement: "services-page", service: service.slug }}>
                           Book now
                         </WhatsAppButton>
                       )}
@@ -71,6 +80,7 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
+              <PolicyNote className="mt-8 max-w-3xl" />
             </div>
           </SectionMotion>
         </section>
@@ -97,10 +107,10 @@ export default function ServicesPage() {
             <div className="legal-help mt-10 items-center">
               <div>
                 <h2>Can&rsquo;t find what you need?</h2>
-                <p>Message us on WhatsApp and tell us what needs fixing. We&rsquo;ll find the right professional.</p>
+                <p>Tell our team on WhatsApp what needs fixing. We&rsquo;ll let you know if we can help today.</p>
               </div>
-              <WhatsAppButton message="Hi ToolkitGo, I need help with a service that isn't listed on your website [web-home]">
-                Chat on WhatsApp
+              <WhatsAppButton message={WHATSAPP_HELP_MESSAGE} track={{ event: "whatsapp_support_click", placement: "services-page" }}>
+                Get Help on WhatsApp
               </WhatsAppButton>
             </div>
           </div>

@@ -24,7 +24,7 @@ export function BookingSequence({ steps, children }: BookingSequenceProps) {
     const media = gsap.matchMedia();
     media.add({
       all: "(min-width: 0px)",
-      wide: "(min-width: 900px) and (min-height: 620px)",
+      wide: "(min-width: 1024px) and (min-height: 620px)",
       reduced: "(prefers-reduced-motion: reduce)",
     }, (context) => {
       if (context.conditions?.reduced) return;
@@ -113,7 +113,7 @@ export function BookingSequence({ steps, children }: BookingSequenceProps) {
     <div ref={containerRef} className="booking-journey booking-scene">
       <SectionMotion>{children}</SectionMotion>
       <div className="journey-stage">
-        <ol className="journey-track" aria-label="The four steps to getting your service done">
+        <ol className="journey-track" aria-label="The four steps to booking on WhatsApp">
           {steps.map((step, index) => (
             <li className="journey-chapter" key={step.image} data-chapter={index + 1}>
               <span className="journey-numeral" aria-hidden="true">0{index + 1}</span>

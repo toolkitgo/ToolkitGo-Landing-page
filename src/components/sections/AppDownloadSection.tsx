@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AppLaunchMotion } from "@/components/motion/AppLaunchMotion";
+import { BookNowButton } from "@/components/ui/WhatsAppButton";
 
 /** Store badges are informational until the app is available to download. */
 export function AppDownloadSection() {
@@ -18,11 +19,12 @@ export function AppDownloadSection() {
               Everyday services.<br />Soon in your pocket.
             </h2>
             <p className="mt-5 max-w-[33ch] text-base leading-relaxed sm:text-lg lg:text-xl">
-              A faster, smarter way to book and manage services. All in one app.
+              The app is coming soon. Your home services are available today on WhatsApp.
             </p>
+            <BookNowButton placement="app" className="button-whatsapp-navy mt-7 w-full sm:w-auto" />
           </div>
           <div data-app-phone-frame className="relative mx-auto w-full max-w-[210px] sm:max-w-[240px] md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-[285px] md:self-stretch lg:max-w-[330px]">
-            <Image src="/assets/illustrations/phone-mockup.svg" alt="Preview of the ToolkitGO mobile app"
+            <Image src="/assets/illustrations/phone-mockup.webp" alt="Preview of the ToolkitGO mobile app"
               width={2513} height={4907} unoptimized className="h-auto w-full md:absolute md:inset-x-0 md:top-1" />
           </div>
           <div data-app-stores className="min-w-0 md:col-start-1 md:row-start-2 md:self-end">
@@ -30,7 +32,7 @@ export function AppDownloadSection() {
               <Image src="/assets/badges/app-store-badge.svg" alt="Coming soon to the App Store" width={210} height={62} unoptimized className="h-auto w-full" />
               <Image src="/assets/badges/google-play-badge.svg" alt="Coming soon to Google Play" width={210} height={62} unoptimized className="h-auto w-full" />
             </div>
-            <p className="mt-4 text-xs leading-relaxed sm:text-sm">Available on iOS and Android at launch.</p>
+            <p className="mt-4 text-xs leading-relaxed sm:text-sm">Coming soon to the App Store and Google Play.</p>
           </div>
         </div>
       </div>

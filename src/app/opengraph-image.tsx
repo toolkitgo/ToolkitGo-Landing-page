@@ -98,7 +98,7 @@ export default function Image() {
               maxWidth: "900px",
             }}
           >
-            <span>Major Appliances &bull; Electrical Systems &bull; Plumbing &bull; Carpentry &bull; Fabrication</span>
+            <span>Now serving Hyderabad &bull; Book home services on WhatsApp &bull; No app needed</span>
           </div>
         </div>
 
@@ -125,15 +125,15 @@ export default function Image() {
           >
             <div style={{ display: "flex", alignItems: "center" }}>
               <span style={{ color: "#F57C20", marginRight: "10px" }}>&#9679;</span>
-              <span>Transparent Rate Card</span>
+              <span>AC &amp; appliances</span>
             </div>
             <div style={{ display: "flex", alignItems: "center" }}>
               <span style={{ color: "#F57C20", marginRight: "10px" }}>&#9679;</span>
-              <span>Background-Checked Pros</span>
+              <span>Electrical &amp; carpentry</span>
             </div>
             <div style={{ display: "flex", alignItems: "center" }}>
               <span style={{ color: "#F57C20", marginRight: "10px" }}>&#9679;</span>
-              <span>On-Demand Booking</span>
+              <span>Water purifiers</span>
             </div>
           </div>
 

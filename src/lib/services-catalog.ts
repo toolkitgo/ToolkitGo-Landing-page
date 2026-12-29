@@ -44,15 +44,22 @@ export const UPCOMING_CATEGORIES: UpcomingCategory[] = [
 ];
 
 /**
- * The booking assistant's `[web-xx]` tags. A service listed here is preselected on the booking page;
- * every other service uses `web-home` (the page opens with the full service list).
+ * The booking assistant's `[web-xx]` tag of each service: the booking page opens on that service.
+ * When the service is not live in the admin panel, the page opens with the full list instead.
  */
 const BOOKING_REFS: Record<string, string> = {
   ac: "web-ac",
   electrical: "web-el",
   "water-purifier": "web-ro",
+  refrigerator: "web-rf",
+  "washing-machine": "web-wm",
+  microwave: "web-mw",
+  carpentry: "web-cp",
   plumbing: "web-pl",
 };
+
+/** The services customers can book today, in catalogue order. */
+export const LIVE_SERVICES = HOUSEHOLD_SERVICES.services.filter((service) => !service.comingSoon);
 
 /** Pre-filled WhatsApp message: the service name for the customer, plus the tag the bot reads. */
 export function bookingMessage(service: { slug: string; title: string }): string {

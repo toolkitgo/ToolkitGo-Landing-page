@@ -11,15 +11,20 @@ import {
   FOOTER_SUPPORT_LINKS,
   LEGAL_NAME,
   SOCIAL_PROFILES,
+  WHATSAPP_HELP_MESSAGE,
+  WHATSAPP_JOIN_MESSAGE,
+  WHATSAPP_TRACK_MESSAGE,
 } from "@/lib/site";
+import { BookNowButton, WhatsAppLink } from "@/components/ui/WhatsAppButton";
 import type { FooterLinkGroupProps } from "@/types/ui";
 
 /** Link columns retain readable spacing and useful touch targets on small screens. */
-function FooterLinkGroup({ title, links }: FooterLinkGroupProps) {
+function FooterLinkGroup({ title, links, children }: FooterLinkGroupProps) {
   return (
     <nav data-motion aria-label={`Footer ${title}`}>
       <h2 className="mb-4 text-base font-semibold tracking-tight text-white">{title}</h2>
       <ul className="flex flex-col gap-1 text-sm leading-relaxed text-cream">
+        {children}
         {links.map((link) => (
           <li key={link.label}>
             {link.href ? (
@@ -45,12 +50,18 @@ export function Footer() {
             <Link href="/#home" aria-label="ToolkitGO home" className="inline-block rounded-sm">
               <Image src="/assets/branding/logo-white.png" alt="ToolkitGO" width={378} height={86} sizes="240px" className="h-auto w-[220px] xl:w-[240px]" />
             </Link>
-            <p className="mt-5 max-w-[29ch] text-sm leading-relaxed">Connecting you with skilled professionals for home, business and large scale service needs.</p>
+            <p className="mt-5 max-w-[29ch] text-sm leading-relaxed">Now serving Hyderabad. Book home services on WhatsApp, with no app to download.</p>
+            <BookNowButton placement="footer" className="mt-5">Book on WhatsApp</BookNowButton>
+            <WhatsAppLink message={WHATSAPP_JOIN_MESSAGE} track={{ event: "whatsapp_join_click", placement: "footer" }}
+              className="mt-2 block w-fit py-2 text-sm font-semibold hover:text-orange hover:underline hover:underline-offset-4">Join as Technician</WhatsAppLink>
           </div>
           <FooterLinkGroup title="Quick Links" links={FOOTER_QUICK_LINKS} />
           <FooterLinkGroup title="Our Services" links={FOOTER_SERVICE_LINKS} />
           <div className="footer-support col-span-2 min-w-0 lg:col-span-1">
-            <FooterLinkGroup title="Support" links={FOOTER_SUPPORT_LINKS} />
+            <FooterLinkGroup title="Support" links={FOOTER_SUPPORT_LINKS}>
+              <li><WhatsAppLink message={WHATSAPP_TRACK_MESSAGE} track={{ event: "whatsapp_support_click", placement: "footer-track" }} className="inline-block py-1.5 transition-colors hover:text-orange hover:underline hover:underline-offset-4">Track My Service</WhatsAppLink></li>
+              <li><WhatsAppLink message={WHATSAPP_HELP_MESSAGE} track={{ event: "whatsapp_support_click", placement: "footer-help" }} className="inline-block py-1.5 transition-colors hover:text-orange hover:underline hover:underline-offset-4">Get Help on WhatsApp</WhatsAppLink></li>
+            </FooterLinkGroup>
           </div>
           <div data-motion className="col-span-2 min-w-0 lg:col-span-1">
             <h2 className="mb-4 text-base font-semibold tracking-tight text-white">Get in touch</h2>

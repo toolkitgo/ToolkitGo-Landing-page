@@ -8,7 +8,7 @@ import {
   HYDERABAD_LOCALITIES,
   SOCIAL_PROFILES,
 } from "@/lib/site";
-import { SERVICE_CATEGORY_GROUPS } from "@/lib/validation/registrationSchema";
+import { HOUSEHOLD_SERVICES, LIVE_SERVICES } from "@/lib/services-catalog";
 
 /**
  * Generates an enterprise-grade Schema.org @graph definition
@@ -20,31 +20,24 @@ export function generateStructuredData(): Record<string, unknown> {
     (href): href is string => Boolean(href)
   );
 
-  const servicesGraph = SERVICE_CATEGORY_GROUPS.map((group, index) => ({
+  // Only what can be booked today: search results must not promise a "coming soon" service.
+  const servicesGraph = {
     "@type": "Service",
-    "@id": `${SITE_URL}/#service-${index + 1}`,
-    name: group.group,
-    serviceType: group.group,
-    provider: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "Hyderabad, Telangana",
-    },
+    "@id": `${SITE_URL}/#household-services`,
+    name: HOUSEHOLD_SERVICES.title,
+    serviceType: HOUSEHOLD_SERVICES.title,
+    url: `${SITE_URL}/services`,
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: { "@type": "AdministrativeArea", name: "Hyderabad, Telangana" },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: `${group.group} Services`,
-      itemListElement: group.items.map((sub, subIdx) => ({
+      name: HOUSEHOLD_SERVICES.title,
+      itemListElement: LIVE_SERVICES.map((service) => ({
         "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: sub.label,
-        },
-        position: subIdx + 1,
+        itemOffered: { "@type": "Service", name: service.title, description: service.description },
       })),
     },
-  }));
+  };
 
   return {
     "@context": "https://schema.org",
@@ -132,8 +125,8 @@ export function generateStructuredData(): Record<string, unknown> {
         sameAs: socialUrls,
       },
 
-      // 4. Catalog of Services
-      ...servicesGraph,
+      // 4. Services open for booking
+      servicesGraph,
     ],
   };
 }
