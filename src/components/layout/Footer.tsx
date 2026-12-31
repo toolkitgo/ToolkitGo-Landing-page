@@ -11,7 +11,6 @@ import {
   FOOTER_SUPPORT_LINKS,
   LEGAL_NAME,
   SOCIAL_PROFILES,
-  BUILDER,
   WHATSAPP_HELP_MESSAGE,
   WHATSAPP_JOIN_MESSAGE,
   WHATSAPP_TRACK_MESSAGE,
@@ -99,10 +98,6 @@ export function Footer() {
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-navy-border pt-6 text-xs leading-relaxed sm:mt-14 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; 2026 {LEGAL_NAME}. All rights reserved.</p>
-          <p>
-            Built by{" "}
-            <Link href={BUILDER.href} aria-label={`${BUILDER.name} on LinkedIn (opens in a new tab)`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-orange">{BUILDER.name}</Link>
-          </p>
           <Link href="#main-content" className="inline-flex min-h-8 w-fit items-center gap-3 text-sm hover:underline hover:underline-offset-4">Back to top <span aria-hidden="true">&#8593;</span></Link>
         </div>
         <div aria-hidden="true" className="pointer-events-none mt-10 -mb-3 select-none overflow-hidden pt-3 text-center sm:mt-14 sm:-mb-5">

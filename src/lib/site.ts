@@ -77,9 +77,6 @@ export const SEO_KEYWORDS = [
   "join as technician partner",
 ];
 
-/** Who built the site, credited in the footer. */
-export const BUILDER = { name: "Rohan Karanje", href: "https://www.linkedin.com/in/rohan-karanje-b34003249/" };
-
 /** Set official account URLs here once supplied; never guess a business's handle. */
 export const SOCIAL_PROFILES: SocialProfile[] = [
   {
