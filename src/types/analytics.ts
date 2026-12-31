@@ -1,6 +1,6 @@
 /** Where a general booking button sits. Becomes the bot's `[web-xxx]` tag, saved with the booking. */
 export type BookingPlacement =
-  | "home" | "hero" | "header" | "menu" | "bar" | "steps" | "app" | "faq" | "footer" | "services" | "business" | "bot";
+  | "home" | "hero" | "header" | "menu" | "bar" | "steps" | "app" | "faq" | "footer" | "services" | "business";
 
 export type TrackEvent = "whatsapp_booking_click" | "service_card_click" | "whatsapp_join_click" | "whatsapp_support_click";
 

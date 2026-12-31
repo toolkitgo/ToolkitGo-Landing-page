@@ -13,21 +13,6 @@ Every WhatsApp link goes through `WhatsAppLink` in `src/components/ui/WhatsAppBu
 
 The platform repository tests these exact texts in `backend/bot/test_website_links.py`. Change both together.
 
-## The ToolkitGO robot
-
-`src/components/mascot/` holds the 3D robot, a booking link with the tag `[web-bot]`.
-
-| File | What it does |
-|---|---|
-| `ToolkitBot.tsx` | The link, the message bubble, and loading. three.js loads only after the first pictures on screen |
-| `robotDirector.ts` | The act and the lines: peek, walk in, greet, run away and play peek-a-boo while scrolling, peek at rest, goodbye at the end |
-| `robot3d.ts` | The model, built in code from the approved drawing. No model files |
-| `BotFigure.tsx` | The same drawing, flat. Used without 3D, with data saver, on phones with 2 GB memory or less, and for "reduce motion" |
-
-A visitor can carry it with a mouse or finger: it cries, falls when let go, and runs home. Carrying is never a tap, so it
-opens nothing and is not counted. It draws only while something moves. Closing a message mutes only that line until the next page load. It hides over the footer links and is
-not on the legal pages.
-
 ## Opening a "coming soon" service
 
 1. Set the service Live in the admin panel (Settings > Services).
